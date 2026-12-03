@@ -1,9 +1,9 @@
 /*!
- * FODoomPlayer.js - hosts the doomgeneric WebAssembly engine (createDoomModule) in any DOM element.
+ * FOOM_DoomPlayer.js - hosts the doomgeneric WebAssembly engine (createDoomModule) in any DOM element.
  * Framework independent: used by the D365 extensible control FOOM_DoomControl and by web/index.html for local testing.
- * Edit this file, not the model's copy (FOOM_DoomPlayer.js): engine/Sync-FOOMResources.ps1 overwrites that copy.
+ * Edit this file, not the model's copy: engine/Sync-FOOMResources.ps1 overwrites that copy.
  *
- *   var player = FODoom.create(element);   // builds the UI inside element
+ *   var player = FOOM.create(element);   // builds the UI inside element
  *   player.destroy();                      // stops the engine and removes all listeners
  *
  * The WAD is chosen by the user (file picker) and cached in IndexedDB, so no game data is shipped with the model.
@@ -14,7 +14,7 @@
 (function (global) {
     'use strict';
 
-    var FODoom = global.FODoom = global.FODoom || {};
+    var FOOM = global.FOOM = global.FOOM || {};
 
     // KeyboardEvent.code -> doomgeneric key code (doomkeys.h); letters and digits are handled in doomKey()
     var KEYS = {
@@ -30,7 +30,7 @@
     };
     var KEY_FIRE = 0xa3;
 
-    var DB_NAME = 'FODoom', DB_STORE = 'wad', DB_KEY = 'iwad';
+    var DB_NAME = 'FOOM', DB_STORE = 'wad', DB_KEY = 'iwad';
 
     /** Maps a KeyboardEvent.code to a doomgeneric key code; returns 0 for keys the game does not use. */
     function doomKey(code) {
@@ -76,44 +76,44 @@
     }
 
     /** Resolves to the cached WAD ({ name, data: ArrayBuffer }), or to a falsy value when there is none or the cache is unavailable. */
-    FODoom.loadWad = function () {
+    FOOM.loadWad = function () {
         return dbRequest('readonly', function (s) { return s.get(DB_KEY); }).catch(function () { return null; });
     };
 
     /** Caches a WAD ({ name, data: ArrayBuffer }), replacing the previous one. Errors are ignored: the cache is only a convenience. */
-    FODoom.saveWad = function (wad) {
+    FOOM.saveWad = function (wad) {
         return dbRequest('readwrite', function (s) { return s.put(wad, DB_KEY); }).catch(function () { });
     };
 
     // ---- styles (injected once, so the control needs no separate CSS resource) ----
 
     var CSS = [
-        '.foomDoom,.foomDoom-host{width:100%;height:100%;min-width:0;min-height:0;box-sizing:border-box}',
-        '.fodoom{position:relative;display:flex;flex-direction:column;align-items:center;background:#000;color:#ddd;font:13px/1.4 Consolas,monospace;outline:none;padding:8px;box-sizing:border-box;width:100%}',
-        '.foomDoom-host .fodoom,.fodoom:fullscreen{height:100%;min-height:0}',
-        '.fodoom:focus{box-shadow:inset 0 0 0 2px #b00}',
-        '.fodoom-viewport{display:flex;align-items:center;justify-content:center;width:100%;min-width:0}',
-        '.foomDoom-host .fodoom-viewport,.fodoom:fullscreen .fodoom-viewport{flex:1;min-height:0;container-type:size}',
-        '.fodoom-screen{position:relative;width:min(100%,calc(70vh * 4 / 3));aspect-ratio:4/3;background:#000}',
-        '.foomDoom-host .fodoom-screen,.fodoom:fullscreen .fodoom-screen{width:min(100%,calc(100cqh * 4 / 3));flex-shrink:0}',
-        '.fodoom-canvas{width:100%;height:100%;display:block;image-rendering:pixelated;cursor:crosshair}',
-        '.fodoom-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(#400,#000);text-align:center;padding:16px}',
-        '.fodoom-title{font:bold 42px Impact,sans-serif;color:#c00;text-shadow:3px 3px 0 #300;letter-spacing:2px}',
-        '.fodoom-btn{background:#600;color:#fff;border:1px solid #f33;padding:6px 14px;font:bold 13px Consolas,monospace;cursor:pointer}',
-        '.fodoom-btn:disabled{opacity:.4;cursor:default}',
-        '.fodoom-status{min-height:1.4em;color:#fc6}',
-        '.fodoom-bar{display:flex;gap:8px;align-items:center;margin-top:6px;width:min(100%,calc(70vh * 4 / 3));justify-content:space-between}',
-        '.foomDoom-host .fodoom-bar,.fodoom:fullscreen .fodoom-bar{width:100%;flex-shrink:0}',
-        '.fodoom-bar .fodoom-btn{flex-shrink:0}',
-        '.fodoom-help{color:#888;font-size:11px}',
-        '.fodoom-help kbd{border:1px solid #555;padding:0 3px;color:#ccc}'
+        '.foom-control,.foom-control-host{width:100%;height:100%;min-width:0;min-height:0;box-sizing:border-box}',
+        '.foom{position:relative;display:flex;flex-direction:column;align-items:center;background:#000;color:#ddd;font:13px/1.4 Consolas,monospace;outline:none;padding:8px;box-sizing:border-box;width:100%}',
+        '.foom-control-host .foom,.foom:fullscreen{height:100%;min-height:0}',
+        '.foom:focus{box-shadow:inset 0 0 0 2px #b00}',
+        '.foom-viewport{display:flex;align-items:center;justify-content:center;width:100%;min-width:0}',
+        '.foom-control-host .foom-viewport,.foom:fullscreen .foom-viewport{flex:1;min-height:0;container-type:size}',
+        '.foom-screen{position:relative;width:min(100%,calc(70vh * 4 / 3));aspect-ratio:4/3;background:#000}',
+        '.foom-control-host .foom-screen,.foom:fullscreen .foom-screen{width:min(100%,calc(100cqh * 4 / 3));flex-shrink:0}',
+        '.foom-canvas{width:100%;height:100%;display:block;image-rendering:pixelated;cursor:crosshair}',
+        '.foom-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(#400,#000);text-align:center;padding:16px}',
+        '.foom-title{font:bold 42px Impact,sans-serif;color:#c00;text-shadow:3px 3px 0 #300;letter-spacing:2px}',
+        '.foom-btn{background:#600;color:#fff;border:1px solid #f33;padding:6px 14px;font:bold 13px Consolas,monospace;cursor:pointer}',
+        '.foom-btn:disabled{opacity:.4;cursor:default}',
+        '.foom-status{min-height:1.4em;color:#fc6}',
+        '.foom-bar{display:flex;gap:8px;align-items:center;margin-top:6px;width:min(100%,calc(70vh * 4 / 3));justify-content:space-between}',
+        '.foom-control-host .foom-bar,.foom:fullscreen .foom-bar{width:100%;flex-shrink:0}',
+        '.foom-bar .foom-btn{flex-shrink:0}',
+        '.foom-help{color:#888;font-size:11px}',
+        '.foom-help kbd{border:1px solid #555;padding:0 3px;color:#ccc}'
     ].join('\n');
 
     /** Adds the style sheet to the page once, however many players exist. */
     function injectCss() {
-        if (!document.getElementById('fodoom-css')) {
+        if (!document.getElementById('foom-css')) {
             var style = document.createElement('style');
-            style.id = 'fodoom-css';
+            style.id = 'foom-css';
             style.textContent = CSS;
             document.head.appendChild(style);
         }
@@ -134,9 +134,9 @@
     // ---- Player ----
 
     /**
-     * One game instance. Create it with FODoom.create().
+     * One game instance. Create it with FOOM.create().
      * @param {Element} container Host element; its existing content is replaced.
-     * @param {Object} [options] See FODoom.create().
+     * @param {Object} [options] See FOOM.create().
      */
     function Player(container, options) {
         this.container = container;
@@ -156,30 +156,30 @@
     /** Builds the canvas, the start overlay and the help bar inside the container. */
     Player.prototype.buildDom = function () {
         var self = this;
-        self.root = el('div', 'fodoom');
+        self.root = el('div', 'foom');
         self.root.tabIndex = 0;
 
-        self.viewport = el('div', 'fodoom-viewport');
-        self.screen = el('div', 'fodoom-screen');
-        self.canvas = el('canvas', 'fodoom-canvas');
+        self.viewport = el('div', 'foom-viewport');
+        self.screen = el('div', 'foom-screen');
+        self.canvas = el('canvas', 'foom-canvas');
         self.canvas.width = 640;
         self.canvas.height = 400;
         self.ctx = self.canvas.getContext('2d');
         self.screen.appendChild(self.canvas);
 
-        self.overlay = el('div', 'fodoom-overlay');
-        self.overlay.appendChild(el('div', 'fodoom-title', 'DOOM'));
-        self.overlay.appendChild(el('div', '', 'Dynamics 365 Finance & Operations edition'));
-        self.btnPlay = el('button', 'fodoom-btn', 'Play');
-        self.btnLoad = el('button', 'fodoom-btn', 'Load WAD file...');
+        self.overlay = el('div', 'foom-overlay');
+        self.overlay.appendChild(el('div', 'foom-title', 'FOOM'));
+        self.overlay.appendChild(el('div', '', 'Doom in Dynamics 365 Finance & Operations'));
+        self.btnPlay = el('button', 'foom-btn', 'Play');
+        self.btnLoad = el('button', 'foom-btn', 'Load WAD file...');
         self.fileInput = el('input');
         self.fileInput.type = 'file';
         self.fileInput.accept = '.wad,.WAD';
         self.fileInput.style.display = 'none';
-        self.status = el('div', 'fodoom-status');
+        self.status = el('div', 'foom-status');
         [self.btnPlay, self.btnLoad].forEach(function (b) { b.type = 'button'; });
         if (self.bundledWad) {
-            self.btnBundled = el('button', 'fodoom-btn', 'Play ' + self.bundledWad.title);
+            self.btnBundled = el('button', 'foom-btn', 'Play ' + self.bundledWad.title);
             self.btnBundled.type = 'button';
             self.overlay.appendChild(self.btnBundled);
         }
@@ -187,14 +187,14 @@
         self.overlay.appendChild(self.btnLoad);
         self.overlay.appendChild(self.fileInput);
         self.overlay.appendChild(self.status);
-        self.overlay.appendChild(el('div', 'fodoom-help', 'Bring your own WAD: Freedoom (freedoom.github.io) or your copy of DOOM.WAD / DOOM1.WAD'));
+        self.overlay.appendChild(el('div', 'foom-help', 'Bring your own WAD: Freedoom (freedoom.github.io) or your copy of DOOM.WAD / DOOM1.WAD'));
         self.screen.appendChild(self.overlay);
 
-        var bar = el('div', 'fodoom-bar');
-        var help = el('div', 'fodoom-help');
+        var bar = el('div', 'foom-bar');
+        var help = el('div', 'foom-help');
         help.innerHTML = '<kbd>&larr;&uarr;&rarr;&darr;</kbd> move &middot; <kbd>Ctrl</kbd>/click fire &middot; <kbd>Space</kbd> use &middot; '
             + '<kbd>Shift</kbd> run &middot; <kbd>,</kbd><kbd>.</kbd> strafe &middot; <kbd>1-7</kbd> weapons &middot; <kbd>Tab</kbd> map &middot; <kbd>Esc</kbd> menu';
-        self.btnFull = el('button', 'fodoom-btn', 'Fullscreen');
+        self.btnFull = el('button', 'foom-btn', 'Fullscreen');
         self.btnFull.type = 'button';
         bar.appendChild(help);
         bar.appendChild(self.btnFull);
@@ -301,7 +301,7 @@
     Player.prototype.refreshCachedWad = function () {
         var self = this;
         self.btnPlay.disabled = true;
-        FODoom.loadWad().then(function (wad) {
+        FOOM.loadWad().then(function (wad) {
             if (wad && wad.data) {
                 if (self.module || self.starting || self.wad) {
                     return;
@@ -332,7 +332,7 @@
                 throw new Error(file.name + ' is not an IWAD (found "' + magic + '")');
             }
             self.wad = { name: file.name.toLowerCase(), data: buffer };
-            return FODoom.saveWad(self.wad);
+            return FOOM.saveWad(self.wad);
         }).then(function () {
             self.start();
         }).catch(function (e) {
@@ -462,7 +462,7 @@
      * @param {{title: string, name: string, url: string}} [options.bundledWad] A WAD hosted by the page, offered as a Play button.
      * @returns {Player} Call destroy() on it when the host is removed.
      */
-    FODoom.create = function (container, options) {
+    FOOM.create = function (container, options) {
         return new Player(container, options);
     };
 })(window);

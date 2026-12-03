@@ -103,7 +103,7 @@ You don't need to build the engine. The model's resources already include it.
 1. Select **Load WAD file...**, and then select your WAD file.
 
 > [!NOTE]
-> FOOM doesn't appear in the navigation pane. The model includes an extension of the **System administration** menu, but the extension is empty.
+> FOOM doesn't appear in the navigation pane, because the model doesn't add it to a menu.
 
 ## Build and deploy from the command line
 

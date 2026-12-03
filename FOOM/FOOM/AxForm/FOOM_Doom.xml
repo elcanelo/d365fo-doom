@@ -7,7 +7,7 @@
 				<Name>classDeclaration</Name>
 				<Source><![CDATA[
 /// <summary>
-/// Form that hosts the FOOM Doom extensible control. The control is added at run time in <c>init</c>.
+/// Form that hosts the FOOM extensible control. The control is added at run time in <c>init</c>.
 /// </summary>
 [Form]
 public class FOOM_Doom extends FormRun
@@ -20,7 +20,7 @@ public class FOOM_Doom extends FormRun
 				<Name>init</Name>
 				<Source><![CDATA[
     /// <summary>
-    /// Adds the FOOM Doom extensible control and stretches it to the available space.
+    /// Adds the FOOM extensible control and stretches it to the available space.
     /// </summary>
     public void init()
     {

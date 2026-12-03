@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<AxMenuExtension xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns="Microsoft.Dynamics.AX.Metadata.V1">
-	<Name>SystemAdministration.FoomExtension</Name>
-	<Customizations />
-	<Elements />
-	<MenuElementModifications />
-	<PropertyModifications />
-</AxMenuExtension>

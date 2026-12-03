@@ -13,9 +13,9 @@
     <!-- Serve the repository root over HTTP. Use the bundled model resource so a fresh clone needs no engine build. -->
     <div id="game"></div>
     <script src="../FOOM/FOOM/AxResource/ResourceContent/Scripts/FOOM_DoomEngine.js"></script>
-    <script src="FODoomPlayer.js"></script>
+    <script src="FOOM_DoomPlayer.js"></script>
     <script>
-        window.player = FODoom.create(document.getElementById('game'), {
+        window.player = FOOM.create(document.getElementById('game'), {
             bundledWad: { title: 'Freedoom', name: 'freedoom1.wad', url: '../wad/freedoom1.wad' }
         });
     </script>

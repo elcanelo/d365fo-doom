@@ -2,7 +2,7 @@
 <AxModelInfo xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
 	<AppliedUpdates xmlns:d2p1="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
 	<Customization>Allow</Customization>
-	<Description>Microsoft Dynamics 365 F&amp;O meets DOOM.</Description>
+	<Description>FOOM where Microsoft Dynamics 365 FO meets DOOM!</Description>
 	<DisplayName>FOOM</DisplayName>
 	<Id>896001214</Id>
 	<InternalsVisibleTo xmlns:d2p1="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />

@@ -31,7 +31,7 @@
 
     // Loads the player and the engine once per page. Concurrent callers share one promise; a failure allows a retry.
     function loadDependencies() {
-        if (window.FODoom && typeof window.createDoomModule === 'function') {
+        if (window.FOOM && typeof window.createDoomModule === 'function') {
             return Promise.resolve();
         }
         if (!loading) {
@@ -45,17 +45,17 @@
 
     // Control constructor. The name must match the template ID in the X++ class FOOM_DoomControl and the element ID
     // in FOOM_DoomControl.htm. The form can close while the scripts load, hence the disposed checks.
-    $dyn.controls.FOOMDoom = function (props, element) {
+    $dyn.controls.FOOMControl = function (props, element) {
         var self = this;
         $dyn.ui.Control.apply(this, arguments);
 
         self.player = null;
         self.disposed = false;
-        self.host = element.querySelector('.foomDoom-host') || element;
+        self.host = element.querySelector('.foom-control-host') || element;
 
         loadDependencies().then(function () {
             if (!self.disposed) {
-                self.player = window.FODoom.create(self.host);
+                self.player = window.FOOM.create(self.host);
             }
         }, function (err) {
             if (!self.disposed) {
@@ -66,7 +66,7 @@
         return self;
     };
 
-    $dyn.controls.FOOMDoom.prototype = $dyn.extendPrototype($dyn.ui.Control.prototype, {
+    $dyn.controls.FOOMControl.prototype = $dyn.extendPrototype($dyn.ui.Control.prototype, {
         // Called by the F&O client when the form closes: stops the engine before the element goes away.
         dispose: function () {
             this.disposed = true;

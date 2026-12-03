@@ -19,7 +19,7 @@ $content = Join-Path $root 'FOOM\FOOM\AxResource\ResourceContent'
 
 $files = @(
     @{ Source = 'dist\doom.js';             Name = 'FOOM_DoomEngine.js';   Folder = 'Scripts' },
-    @{ Source = 'web\FODoomPlayer.js';      Name = 'FOOM_DoomPlayer.js';   Folder = 'Scripts' },
+    @{ Source = 'web\FOOM_DoomPlayer.js';      Name = 'FOOM_DoomPlayer.js';   Folder = 'Scripts' },
     @{ Source = 'web\FOOM_DoomControl.js';  Name = 'FOOM_DoomControl.js';  Folder = 'Scripts' },
     @{ Source = 'web\FOOM_DoomControl.htm'; Name = 'FOOM_DoomControl.htm'; Folder = 'Html' }
 )

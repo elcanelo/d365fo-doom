@@ -39,7 +39,6 @@
     <Folder Include="Security Privileges\"/>
     <Folder Include="Security Duties\"/>
     <Folder Include="Security Roles\"/>
-    <Folder Include="Menu Extensions\"/>
     <Folder Include="Resources\"/>
   </ItemGroup>
   <ItemGroup>
@@ -127,11 +126,6 @@
       <SubType>Content</SubType>
       <Name>FOOM_DoomPlayer</Name>
       <Link>Security Roles\FOOM_DoomPlayer</Link>
-    </Content>
-    <Content Include="AxMenuExtension\SystemAdministration.FoomExtension">
-      <SubType>Content</SubType>
-      <Name>SystemAdministration.FoomExtension</Name>
-      <Link>Menu Extensions\SystemAdministration.FoomExtension</Link>
     </Content>
   </ItemGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.Common.targets"/>

@@ -4,9 +4,9 @@
 	<SourceCode>
 		<Declaration><![CDATA[
 /// <summary>
-/// Design-time (build) class for the FOOM Doom extensible control.
+/// Design-time (build) class for the FOOM extensible control.
 /// </summary>
-[FormDesignControlAttribute("FOOM Doom")]
+[FormDesignControlAttribute("FOOM")]
 class FOOM_DoomControlBuild extends FormBuildControl
 {
 }

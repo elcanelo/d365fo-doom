@@ -4,10 +4,10 @@
 	<SourceCode>
 		<Declaration><![CDATA[
 /// <summary>
-/// Runtime class for the FOOM Doom extensible control. Hosts the doomgeneric WebAssembly engine
+/// Runtime class for the FOOM extensible control. Hosts the doomgeneric WebAssembly engine
 /// in the browser through the FOOM_DoomControl HTML/JS resources.
 /// </summary>
-[FormControlAttribute('FOOMDoom', '/resources/html/FOOM_DoomControl', classStr(FOOM_DoomControlBuild))]
+[FormControlAttribute('FOOMControl', '/resources/html/FOOM_DoomControl', classStr(FOOM_DoomControlBuild))]
 class FOOM_DoomControl extends FormTemplateControl
 {
 }
@@ -25,7 +25,7 @@ class FOOM_DoomControl extends FormTemplateControl
     {
         super(_build, _formRun);
 
-        this.setTemplateId('FOOMDoom');
+        this.setTemplateId('FOOMControl');
         this.setResourceBundleName('/resources/html/FOOM_DoomControl');
     }
 
