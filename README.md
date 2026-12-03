@@ -18,10 +18,10 @@ Choose the option that fits what you want to do.
 
 | Option | Best for | What you need |
 | --- | --- | --- |
-| Browser | Trying the game | Git, Python 3, and a WAD file |
+| Browser | Trying the game | Git and Python 3 |
 | Finance and operations apps | X++ developers who want to see the control in a form | A development environment and the X++ development tools |
 
-Both options use the same compiled engine, which is included in this repository. Neither option includes game data. You supply a *WAD file*, which contains the levels, graphics, and sounds.
+Both options use the same compiled engine, which is included in this repository. The game also needs a *WAD file*, which contains the levels, graphics, and sounds. The repository includes [Freedoom](https://freedoom.github.io/), a free WAD file that the browser page can start directly. The model for finance and operations apps doesn't contain a WAD file, so you load one there yourself.
 
 ## Play FOOM in your browser
 
@@ -30,12 +30,10 @@ Both options use the same compiled engine, which is included in this repository.
 - [Git](https://git-scm.com/downloads).
 - [Python 3](https://www.python.org/downloads/), to run a local web server.
 - A current desktop browser that supports WebAssembly.
-- A base game WAD file. [Freedoom](https://freedoom.github.io/download.html) is a free option. You can also use a Doom WAD file that you legally own.
 
 ### Start the game
 
 1. Clone this repository, and open a terminal in its root folder.
-1. If you use Freedoom, download and extract it. You need `freedoom1.wad` or `freedoom2.wad`, not the ZIP file.
 1. Start a local web server from the root folder of the repository:
 
    ```powershell
@@ -43,15 +41,19 @@ Both options use the same compiled engine, which is included in this repository.
    ```
 
 1. In your browser, go to `http://127.0.0.1:8000/web/index.html`.
-1. Select **Load WAD file...**, and then select your WAD file. The game starts automatically.
+1. Select **Play Freedoom**. The game starts when the WAD file finishes loading.
 1. When you finish playing, press <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal to stop the server.
 
 > [!NOTE]
 > Open the page through the web server. Don't open `index.html` directly from the file system.
 
-The browser reads the WAD file locally and caches it in IndexedDB. The player doesn't upload it. The next time you open the page, select **Play** to use the cached file.
+### Use your own WAD file
 
-To switch to a different WAD file after the game starts, reload the page and select **Load WAD file...**.
+To play a different game, such as a Doom WAD file that you legally own, select **Load WAD file...** and then select the file. The game starts automatically.
+
+The browser reads your WAD file locally and caches it in IndexedDB. The player doesn't upload it. The next time you open the page, select the **Play** button that shows your file's name.
+
+To switch to a different WAD file after the game starts, reload the page.
 
 ## Game controls
 
@@ -79,7 +81,7 @@ Use Visual Studio to build the FOOM model and deploy it to your development envi
 - A licensed development environment for finance and operations apps.
 - Visual Studio with the finance and operations development tools and metadata. For a unified developer environment (UDE), see [Install and configure development tools](https://learn.microsoft.com/power-platform/developer/unified-experience/finance-operations-install-config-tools).
 - Permission to deploy models and assign security roles in the environment.
-- A base game WAD file.
+- A base game WAD file. You can use `wad\freedoom1.wad` from this repository.
 
 ### Build and deploy the model
 
@@ -210,7 +212,7 @@ git clone https://github.com/emscripten-core/emsdk.git .tools\emsdk
 
 Edit the files in the `web` folder, not their copies in the model. Then run `engine\Sync-FOOMResources.ps1` to update the copies. The sync script needs `dist\doom.js`, so [build the engine](#build-the-webassembly-engine) first if that file doesn't exist.
 
-Don't commit WAD files, logs, SDK files, Microsoft application source code, credentials, or local build output.
+Don't commit other WAD files, logs, SDK files, Microsoft application source code, credentials, or local build output.
 
 ## Repository structure
 
@@ -221,6 +223,7 @@ Don't commit WAD files, logs, SDK files, Microsoft application source code, cred
 | `engine\platform` | FOOM's platform layer, which connects the engine to the browser without SDL |
 | `engine\*.ps1` | Scripts that build the engine and update the model's resources |
 | `FOOM` | Package descriptor, model source, and bundled web resources |
+| `wad` | Freedoom WAD file, with its license and credits |
 | `projects` | Visual Studio solution and project |
 | `scripts` | Command-line build and deployment scripts for UDEs |
 | `dist`, `.tools` | Local build output and toolchain, which Git ignores |
@@ -241,7 +244,7 @@ The engine is an unmodified copy of [doomgeneric](https://github.com/ozkl/doomge
 
 If you distribute a compiled engine, provide the matching source code and build instructions under the applicable GPL terms. This repository includes the platform layer and build scripts that you need.
 
-Game data is separate from the engine and isn't included. Freedoom has its own license. This repository doesn't license commercial Doom WAD files.
+Game data is separate from the engine. The `wad` folder contains an unmodified copy of `freedoom1.wad` from [Freedoom 0.13.0](https://github.com/freedoom/freedoom/releases/tag/v0.13.0), which has its own BSD-style license. For details, see the [Freedoom license](wad/COPYING.txt), [credits](wad/CREDITS.txt), and [music credits](wad/CREDITS-MUSIC.txt). Keep these files with the WAD file if you redistribute it. Commercial Doom WAD files aren't included or licensed by this repository.
 
 DOOM and Microsoft Dynamics are trademarks of their respective owners. This project isn't affiliated with or endorsed by Microsoft, id Software, or the Freedoom project. The code license doesn't grant rights to their logos.
 

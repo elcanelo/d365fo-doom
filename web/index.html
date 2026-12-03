@@ -15,7 +15,9 @@
     <script src="../FOOM/FOOM/AxResource/ResourceContent/Scripts/FOOM_DoomEngine.js"></script>
     <script src="FODoomPlayer.js"></script>
     <script>
-        window.player = FODoom.create(document.getElementById('game'));
+        window.player = FODoom.create(document.getElementById('game'), {
+            bundledWad: { title: 'Freedoom', name: 'freedoom1.wad', url: '../wad/freedoom1.wad' }
+        });
     </script>
 </body>
 </html>

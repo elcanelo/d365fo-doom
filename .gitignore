@@ -24,6 +24,7 @@ dist/
 # Microsoft application source extracted for reference: proprietary, never publish
 XppSource/
 
-# Game data is never shipped
+# Game data is never shipped, except the freely licensed Freedoom WAD
 *.wad
 *.WAD
+!/wad/freedoom1.wad
