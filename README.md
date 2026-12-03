@@ -1,10 +1,9 @@
 # FOOM: Run Doom in Dynamics 365 finance and operations apps
 
-FOOM runs a WebAssembly build of Doom inside an extensible control in Dynamics 365 finance and operations apps. You can also play it in a standalone browser page, without a Dynamics 365 environment.
+FOOM runs a WebAssembly build of Doom inside an extensible control in Dynamics 365 finance and operations apps.
 
 In this article, you learn how to:
 
-- [Play FOOM in your browser](#play-foom-in-your-browser)
 - [Run FOOM in finance and operations apps](#run-foom-in-finance-and-operations-apps)
 - [Build and deploy from the command line](#build-and-deploy-from-the-command-line)
 - [Build the WebAssembly engine](#build-the-webassembly-engine)
@@ -12,65 +11,11 @@ In this article, you learn how to:
 > [!IMPORTANT]
 > FOOM is an unofficial, just-for-fun experiment. It isn't a Microsoft product or a supported business application. Use a development or disposable sandbox environment, and never deploy it to production.
 
-## Choose how to play
+## How it works
 
-Choose the option that fits what you want to do.
+The FOOM model contains a form with an extensible control. The control runs the game in your browser, and the model's resources already include the compiled engine.
 
-| Option | Best for | What you need |
-| --- | --- | --- |
-| Browser | Trying the game | Git and Python 3 |
-| Finance and operations apps | X++ developers who want to see the control in a form | A development environment and the X++ development tools |
-
-Both options use the same compiled engine, which is included in this repository. The game also needs a *WAD file*, which contains the levels, graphics, and sounds. The repository includes [Freedoom](https://freedoom.github.io/), a free WAD file that the browser page can start directly. The model for finance and operations apps doesn't contain a WAD file, so you load one there yourself.
-
-## Play FOOM in your browser
-
-### Prerequisites
-
-- [Git](https://git-scm.com/downloads).
-- [Python 3](https://www.python.org/downloads/), to run a local web server.
-- A current desktop browser that supports WebAssembly.
-
-### Start the game
-
-1. Clone this repository, and open a terminal in its root folder.
-1. Start a local web server from the root folder of the repository:
-
-   ```powershell
-   python -m http.server 8000 --bind 127.0.0.1
-   ```
-
-1. In your browser, go to `http://127.0.0.1:8000/web/index.html`.
-1. Select **Play Freedoom**. The game starts when the WAD file finishes loading.
-1. When you finish playing, press <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal to stop the server.
-
-> [!NOTE]
-> Open the page through the web server. Don't open `index.html` directly from the file system.
-
-### Use your own WAD file
-
-To play a different game, such as a Doom WAD file that you legally own, select **Load WAD file...** and then select the file. The game starts automatically.
-
-The browser reads your WAD file locally and caches it in IndexedDB. The player doesn't upload it. The next time you open the page, select the **Play** button that shows your file's name.
-
-To switch to a different WAD file after the game starts, reload the page.
-
-## Game controls
-
-Select the game to give it keyboard focus. The player handles keys only while it has focus, so it doesn't register global shortcuts in finance and operations apps.
-
-| Key | Action |
-| --- | --- |
-| Arrow keys | Move and turn |
-| <kbd>Ctrl</kbd> or left mouse button | Fire |
-| <kbd>Space</kbd> | Use, or open doors |
-| <kbd>Shift</kbd> | Run |
-| <kbd>,</kbd> and <kbd>.</kbd> | Strafe left and right |
-| <kbd>1</kbd> to <kbd>7</kbd> | Select a weapon |
-| <kbd>Tab</kbd> | Show the map |
-| <kbd>Esc</kbd> | Open the menu |
-
-Select **Fullscreen** to expand the player. In finance and operations apps, the game resizes with the form and keeps its 4:3 proportions.
+The game also needs a *WAD file*, which contains the levels, graphics, and sounds. You load it in the form when you play, so the model doesn't contain game data. This repository includes [Freedoom](https://freedoom.github.io/), a free WAD file, in `wad\freedoom1.wad`. You can also use a Doom WAD file that you legally own.
 
 ## Run FOOM in finance and operations apps
 
@@ -81,7 +26,8 @@ Use Visual Studio to build the FOOM model and deploy it to your development envi
 - A licensed development environment for finance and operations apps.
 - Visual Studio with the finance and operations development tools and metadata. For a unified developer environment (UDE), see [Install and configure development tools](https://learn.microsoft.com/power-platform/developer/unified-experience/finance-operations-install-config-tools).
 - Permission to deploy models and assign security roles in the environment.
-- A base game WAD file. You can use `wad\freedoom1.wad` from this repository.
+- A base game WAD file, such as `wad\freedoom1.wad` from this repository.
+- A current desktop browser that supports WebAssembly.
 
 ### Build and deploy the model
 
@@ -100,10 +46,31 @@ You don't need to build the engine. The model's resources already include it.
 
 1. Assign the **FOOM player** security role (`FOOM_DoomPlayer`) to your test user.
 1. Add the `FOOM_Doom` menu item to your environment's URL. For example, add `&mi=FOOM_Doom` to a URL that already contains `?cmp=...`.
-1. Select **Load WAD file...**, and then select your WAD file.
+1. Select **Load WAD file...**, and then select `wad\freedoom1.wad` or your own WAD file. The game starts automatically.
 
 > [!NOTE]
 > FOOM doesn't appear in the navigation pane, because the model doesn't add it to a menu.
+
+The browser reads the WAD file locally and caches it in IndexedDB. The player doesn't upload it. The next time you open the form, select the **Play** button that shows your file's name.
+
+To switch to a different WAD file after the game starts, reload the page and select **Load WAD file...**.
+
+## Game controls
+
+Select the game to give it keyboard focus. The player handles keys only while it has focus, so it doesn't register global shortcuts in finance and operations apps.
+
+| Key | Action |
+| --- | --- |
+| Arrow keys | Move and turn |
+| <kbd>Ctrl</kbd> or left mouse button | Fire |
+| <kbd>Space</kbd> | Use, or open doors |
+| <kbd>Shift</kbd> | Run |
+| <kbd>,</kbd> and <kbd>.</kbd> | Strafe left and right |
+| <kbd>1</kbd> to <kbd>7</kbd> | Select a weapon |
+| <kbd>Tab</kbd> | Show the map |
+| <kbd>Esc</kbd> | Open the menu |
+
+Select **Fullscreen** to expand the player. The game resizes with the form and keeps its 4:3 proportions.
 
 ## Build and deploy from the command line
 
@@ -205,12 +172,12 @@ git clone https://github.com/emscripten-core/emsdk.git .tools\emsdk
    .\engine\Sync-FOOMResources.ps1
    ```
 
-1. Refresh the browser page to load the new engine. The page uses the model's copy, so it doesn't change until you run the sync script.
-1. For finance and operations apps, build and deploy the model again.
+1. Build and deploy the model again.
+1. In your browser, press <kbd>Ctrl</kbd>+<kbd>F5</kbd> on the form to load the new files.
 
 ## Change the player or the control
 
-Edit the files in the `web` folder, not their copies in the model. Then run `engine\Sync-FOOMResources.ps1` to update the copies. The sync script needs `dist\doom.js`, so [build the engine](#build-the-webassembly-engine) first if that file doesn't exist.
+Edit the files in the `web` folder, not their copies in the model. Then run `engine\Sync-FOOMResources.ps1` to update the copies, and build and deploy the model. The sync script needs `dist\doom.js`, so [build the engine](#build-the-webassembly-engine) first if that file doesn't exist.
 
 Don't commit other WAD files, logs, SDK files, Microsoft application source code, credentials, or local build output.
 
@@ -218,7 +185,7 @@ Don't commit other WAD files, logs, SDK files, Microsoft application source code
 
 | Path | Contents |
 | --- | --- |
-| `web` | Browser player and client-side code for the extensible control |
+| `web` | Source of the control's client-side code: the player, the control script, and the HTML template |
 | `engine\doomgeneric` | Unmodified copy of doomgeneric, with its notices and license |
 | `engine\platform` | FOOM's platform layer, which connects the engine to the browser without SDL |
 | `engine\*.ps1` | Scripts that build the engine and update the model's resources |

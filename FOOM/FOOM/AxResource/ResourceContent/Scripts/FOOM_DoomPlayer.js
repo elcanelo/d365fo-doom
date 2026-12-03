@@ -1,13 +1,12 @@
 /*!
  * FOOM_DoomPlayer.js - hosts the doomgeneric WebAssembly engine (createDoomModule) in any DOM element.
- * Framework independent: used by the D365 extensible control FOOM_DoomControl and by web/index.html for local testing.
+ * Used by the D365 extensible control FOOM_DoomControl (FOOM_DoomControl.js).
  * Edit this file, not the model's copy: engine/Sync-FOOMResources.ps1 overwrites that copy.
  *
  *   var player = FOOM.create(element);   // builds the UI inside element
  *   player.destroy();                      // stops the engine and removes all listeners
  *
  * The WAD is chosen by the user (file picker) and cached in IndexedDB, so no game data is shipped with the model.
- * A page can also offer a WAD that it hosts itself (options.bundledWad), as web/index.html does with Freedoom.
  *
  * SPDX-License-Identifier: GPL-2.0-or-later
  */
@@ -136,11 +135,9 @@
     /**
      * One game instance. Create it with FOOM.create().
      * @param {Element} container Host element; its existing content is replaced.
-     * @param {Object} [options] See FOOM.create().
      */
-    function Player(container, options) {
+    function Player(container) {
         this.container = container;
-        this.bundledWad = (options && options.bundledWad) || null;
         this.listeners = [];
         this.held = {};
         this.mouseFire = false;     // the left mouse button is holding the fire key
@@ -178,11 +175,6 @@
         self.fileInput.style.display = 'none';
         self.status = el('div', 'foom-status');
         [self.btnPlay, self.btnLoad].forEach(function (b) { b.type = 'button'; });
-        if (self.bundledWad) {
-            self.btnBundled = el('button', 'foom-btn', 'Play ' + self.bundledWad.title);
-            self.btnBundled.type = 'button';
-            self.overlay.appendChild(self.btnBundled);
-        }
         self.overlay.appendChild(self.btnPlay);
         self.overlay.appendChild(self.btnLoad);
         self.overlay.appendChild(self.fileInput);
@@ -258,9 +250,6 @@
         self.on(self.canvas, 'contextmenu', function (e) { e.preventDefault(); });
 
         self.on(self.btnPlay, 'click', function () { self.start(); });
-        if (self.btnBundled) {
-            self.on(self.btnBundled, 'click', function () { self.playBundled(); });
-        }
         self.on(self.btnLoad, 'click', function () { self.fileInput.click(); });
         self.on(self.fileInput, 'change', function () { self.pickFile(); });
         self.on(self.btnFull, 'click', function () {
@@ -310,9 +299,8 @@
                 self.btnPlay.disabled = false;
                 self.btnPlay.textContent = 'Play ' + wad.name;
             } else {
-                self.btnPlay.style.display = self.bundledWad ? 'none' : '';
                 if (!self.starting && !self.module) {
-                    self.setStatus(self.bundledWad ? '' : 'Load a WAD file to start.');
+                    self.setStatus('Load a WAD file to start.');
                 }
             }
         });
@@ -340,39 +328,11 @@
         });
     };
 
-    /** Downloads the WAD that the page hosts and starts it. It is not cached, so it never replaces the user's own WAD. */
-    Player.prototype.playBundled = function () {
-        var self = this, bundled = self.bundledWad;
-        if (self.module || self.starting) {
-            return;
-        }
-        self.setStarting(true);
-        self.setStatus('Downloading ' + bundled.title + '...');
-        global.fetch(bundled.url).then(function (response) {
-            if (!response.ok) {
-                throw new Error('HTTP ' + response.status);
-            }
-            return response.arrayBuffer();
-        }).then(function (buffer) {
-            self.setStarting(false);
-            if (!self.destroyed) {
-                self.wad = { name: bundled.name, data: buffer };
-                self.start();
-            }
-        }).catch(function (e) {
-            self.setStarting(false);
-            self.setStatus('Could not download ' + bundled.title + ': ' + (e.message || e));
-        });
-    };
-
     /** Marks the engine as starting (or not) and blocks the start buttons meanwhile. Play also needs a WAD. */
     Player.prototype.setStarting = function (starting) {
         this.starting = starting;
         this.btnPlay.disabled = starting || !this.wad;
         this.btnLoad.disabled = starting;
-        if (this.btnBundled) {
-            this.btnBundled.disabled = starting;
-        }
     };
 
     /** Starts the engine with the current WAD. Does nothing when no WAD is loaded or the game is already starting or running. */
@@ -458,11 +418,9 @@
     /**
      * Creates a player inside an element.
      * @param {Element} container Host element; its existing content is replaced.
-     * @param {Object} [options]
-     * @param {{title: string, name: string, url: string}} [options.bundledWad] A WAD hosted by the page, offered as a Play button.
      * @returns {Player} Call destroy() on it when the host is removed.
      */
-    FOOM.create = function (container, options) {
-        return new Player(container, options);
+    FOOM.create = function (container) {
+        return new Player(container);
     };
 })(window);
