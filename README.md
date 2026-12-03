@@ -1,4 +1,4 @@
-# FOOM: Run Doom in Dynamics 365 finance and operations apps
+#  💀🔥 FOOM 🔥💀: Run Doom in Dynamics 365 finance and operations apps
 
 FOOM runs a WebAssembly build of Doom inside an extensible control in Dynamics 365 finance and operations apps.
 
