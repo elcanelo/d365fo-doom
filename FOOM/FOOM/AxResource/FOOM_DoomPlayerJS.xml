@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxResource xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>FOOM_DoomPlayerJS</Name>
+	<FileName>FOOM_DoomPlayer.js</FileName>
+	<RelativeUriInModelStore>FOOM/FOOM/AxResource/ResourceContent/Scripts/FOOM_DoomPlayer.js</RelativeUriInModelStore>
+	<TypeOfResource>Scripts</TypeOfResource>
+</AxResource>

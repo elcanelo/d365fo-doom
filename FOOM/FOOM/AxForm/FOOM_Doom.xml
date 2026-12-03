@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxForm xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns="Microsoft.Dynamics.AX.Metadata.V6">
+	<Name>FOOM_Doom</Name>
+	<SourceCode>
+		<Methods xmlns="">
+			<Method>
+				<Name>classDeclaration</Name>
+				<Source><![CDATA[
+/// <summary>
+/// Form that hosts the FOOM Doom extensible control. The control is added at run time in <c>init</c>.
+/// </summary>
+[Form]
+public class FOOM_Doom extends FormRun
+{
+}
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>init</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Adds the FOOM Doom extensible control and stretches it to the available space.
+    /// </summary>
+    public void init()
+    {
+        FormControl doomControl;
+
+        super();
+
+        doomControl = element.design().addControlEx(classStr(FOOM_DoomControl), 'DoomControl');
+        doomControl.widthMode(FormWidth::ColumnWidth);
+        doomControl.heightMode(FormHeight::ColumnHeight);
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+		<DataSources xmlns="" />
+		<DataControls xmlns="" />
+		<Members xmlns="" />
+	</SourceCode>
+	<DataSources />
+	<Design>
+		<Caption xmlns="">@FOOM:FOOM</Caption>
+		<Controls xmlns="" />
+	</Design>
+	<Parts />
+</AxForm>

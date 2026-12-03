@@ -1,0 +1,6 @@
+﻿FOOM=💀🔥 Microsoft Dynamics 365 FOOM 🔥💀
+ ;Caption of the FOOM_Doom form and label of its menu item
+FOOMPlayer=FOOM player
+ ;Name of the FOOM_DoomPlayer security role
+PlayFOOM=Play FOOM
+ ;Name of the FOOM_DoomPlay duty and the FOOM_DoomView privilege

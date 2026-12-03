@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <BuildTasksDirectory Condition=" '$(BuildTasksDirectory)' == ''">$(MSBuildProgramFiles32)\MSBuild\Microsoft\Dynamics\AX</BuildTasksDirectory>
+    <Model>FOOM</Model>
+    <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
+    <OutputPath>bin</OutputPath>
+    <SchemaVersion>2.0</SchemaVersion>
+    <GenerateCrossReferences>True</GenerateCrossReferences>
+    <RunAppCheckerRules>False</RunAppCheckerRules>
+    <LogAppcheckerDiagsAsErrors>False</LogAppcheckerDiagsAsErrors>
+    <DeployOnline>False</DeployOnline>
+    <ProjectGuid>{c732778f-df2c-4067-bcff-ad2df42c8b75}</ProjectGuid>
+    <Name>FOOM</Name>
+    <RootNamespace>FOOM</RootNamespace>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'">
+    <Configuration>Debug</Configuration>
+    <DBSyncInBuild>False</DBSyncInBuild>
+    <GenerateFormAdaptors>False</GenerateFormAdaptors>
+    <Company>&#xD;
+    </Company>
+    <Partition>initial</Partition>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DataEntityExpandParentChildRelations>False</DataEntityExpandParentChildRelations>
+    <DataEntityUseLabelTextAsFieldName>False</DataEntityUseLabelTextAsFieldName>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <DebugSymbols>true</DebugSymbols>
+    <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
+  </PropertyGroup>
+  <ItemGroup>
+    <Folder Include="Classes\"/>
+    <Folder Include="Forms\"/>
+    <Folder Include="Label Files\"/>
+    <Folder Include="Display Menu Items\"/>
+    <Folder Include="Security Privileges\"/>
+    <Folder Include="Security Duties\"/>
+    <Folder Include="Security Roles\"/>
+    <Folder Include="Menu Extensions\"/>
+    <Folder Include="Resources\"/>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="AxResource\FOOM_DoomEngineJS">
+      <SubType>Content</SubType>
+      <Name>FOOM_DoomEngineJS</Name>
+      <Link>Resources\FOOM_DoomEngineJS</Link>
+    </Content>
+    <Content Include="FOOM_DoomEngine.js">
+      <SubType>Content</SubType>
+      <Name>FOOM_DoomEngine.js</Name>
+      <DependentUpon>AxResource\FOOM_DoomEngineJS</DependentUpon>
+    </Content>
+    <Content Include="AxResource\FOOM_DoomPlayerJS">
+      <SubType>Content</SubType>
+      <Name>FOOM_DoomPlayerJS</Name>
+      <Link>Resources\FOOM_DoomPlayerJS</Link>
+    </Content>
+    <Content Include="FOOM_DoomPlayer.js">
+      <SubType>Content</SubType>
+      <Name>FOOM_DoomPlayer.js</Name>
+      <DependentUpon>AxResource\FOOM_DoomPlayerJS</DependentUpon>
+    </Content>
+    <Content Include="AxResource\FOOM_DoomControlJS">
+      <SubType>Content</SubType>
+      <Name>FOOM_DoomControlJS</Name>
+      <Link>Resources\FOOM_DoomControlJS</Link>
+    </Content>
+    <Content Include="FOOM_DoomControl.js">
+      <SubType>Content</SubType>
+      <Name>FOOM_DoomControl.js</Name>
+      <DependentUpon>AxResource\FOOM_DoomControlJS</DependentUpon>
+    </Content>
+    <Content Include="AxResource\FOOM_DoomControlHTM">
+      <SubType>Content</SubType>
+      <Name>FOOM_DoomControlHTM</Name>
+      <Link>Resources\FOOM_DoomControlHTM</Link>
+    </Content>
+    <Content Include="FOOM_DoomControl.htm">
+      <SubType>Content</SubType>
+      <Name>FOOM_DoomControl.htm</Name>
+      <DependentUpon>AxResource\FOOM_DoomControlHTM</DependentUpon>
+    </Content>
+    <Content Include="AxClass\FOOM_DoomControlBuild">
+      <SubType>Content</SubType>
+      <Name>FOOM_DoomControlBuild</Name>
+      <Link>Classes\FOOM_DoomControlBuild</Link>
+    </Content>
+    <Content Include="AxClass\FOOM_DoomControl">
+      <SubType>Content</SubType>
+      <Name>FOOM_DoomControl</Name>
+      <Link>Classes\FOOM_DoomControl</Link>
+    </Content>
+    <Content Include="AxForm\FOOM_Doom">
+      <SubType>Content</SubType>
+      <Name>FOOM_Doom</Name>
+      <Link>Forms\FOOM_Doom</Link>
+    </Content>
+    <Content Include="AxLabelFile\FOOM_en-US">
+      <SubType>Content</SubType>
+      <Name>FOOM_en-US</Name>
+      <Link>Label Files\FOOM_en-US</Link>
+    </Content>
+    <Content Include="FOOM.en-US.label.txt">
+      <SubType>Content</SubType>
+      <Name>FOOM.en-US.label.txt</Name>
+      <DependentUpon>AxLabelFile\FOOM_en-US</DependentUpon>
+    </Content>
+    <Content Include="AxMenuItemDisplay\FOOM_Doom">
+      <SubType>Content</SubType>
+      <Name>FOOM_Doom</Name>
+      <Link>Display Menu Items\FOOM_Doom</Link>
+    </Content>
+    <Content Include="AxSecurityPrivilege\FOOM_DoomView">
+      <SubType>Content</SubType>
+      <Name>FOOM_DoomView</Name>
+      <Link>Security Privileges\FOOM_DoomView</Link>
+    </Content>
+    <Content Include="AxSecurityDuty\FOOM_DoomPlay">
+      <SubType>Content</SubType>
+      <Name>FOOM_DoomPlay</Name>
+      <Link>Security Duties\FOOM_DoomPlay</Link>
+    </Content>
+    <Content Include="AxSecurityRole\FOOM_DoomPlayer">
+      <SubType>Content</SubType>
+      <Name>FOOM_DoomPlayer</Name>
+      <Link>Security Roles\FOOM_DoomPlayer</Link>
+    </Content>
+    <Content Include="AxMenuExtension\SystemAdministration.FoomExtension">
+      <SubType>Content</SubType>
+      <Name>SystemAdministration.FoomExtension</Name>
+      <Link>Menu Extensions\SystemAdministration.FoomExtension</Link>
+    </Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.Common.targets"/>
+  <Import Project="$(BuildTasksDirectory)\Microsoft.Dynamics.Framework.Tools.BuildTasks.17.0.targets"/>
+</Project>

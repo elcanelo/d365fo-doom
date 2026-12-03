@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>FOOM_DoomControl</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// Runtime class for the FOOM Doom extensible control. Hosts the doomgeneric WebAssembly engine
+/// in the browser through the FOOM_DoomControl HTML/JS resources.
+/// </summary>
+[FormControlAttribute('FOOMDoom', '/resources/html/FOOM_DoomControl', classStr(FOOM_DoomControlBuild))]
+class FOOM_DoomControl extends FormTemplateControl
+{
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>new</Name>
+				<Source><![CDATA[
+    /// <summary>
+    /// Initializes a new instance of the class.
+    /// </summary>
+    /// <param name="_build">The build (FormBuildControl).</param>
+    /// <param name="_formRun">The form run (FormRun).</param>
+    public void new(FormBuildControl _build, FormRun _formRun)
+    {
+        super(_build, _formRun);
+
+        this.setTemplateId('FOOMDoom');
+        this.setResourceBundleName('/resources/html/FOOM_DoomControl');
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+</AxClass>

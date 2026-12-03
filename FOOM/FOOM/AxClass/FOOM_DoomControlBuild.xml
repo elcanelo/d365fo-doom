@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>FOOM_DoomControlBuild</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+/// <summary>
+/// Design-time (build) class for the FOOM Doom extensible control.
+/// </summary>
+[FormDesignControlAttribute("FOOM Doom")]
+class FOOM_DoomControlBuild extends FormBuildControl
+{
+}
+]]></Declaration>
+		<Methods />
+	</SourceCode>
+</AxClass>
