@@ -1,7 +1,6 @@
 /*!
  * FOOM_DoomPlayer.js - hosts the doomgeneric WebAssembly engine (createDoomModule) in any DOM element.
  * Used by the D365 extensible control FOOM_DoomControl (FOOM_DoomControl.js).
- * Edit this file, not the model's copy: engine/Sync-FOOMResources.ps1 overwrites that copy.
  *
  *   var player = FOOM.create(element);   // builds the UI inside element
  *   player.destroy();                      // stops the engine and removes all listeners

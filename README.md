@@ -156,28 +156,29 @@ git clone https://github.com/emscripten-core/emsdk.git .tools\emsdk
 .\.tools\emsdk\emsdk.bat activate 6.0.13
 ```
 
-### Build the engine and update the model
+### Build the engine
 
-1. Build the engine. The script writes a single JavaScript file with embedded WebAssembly to `dist\doom.js`.
+1. Build the engine. The script creates a single JavaScript file with embedded WebAssembly, and copies it over the model's `FOOM_DoomEngine.js` resource.
 
    ```powershell
    .\engine\build.ps1
    ```
 
-   To build without optimization and with assertions, add `-Debug`.
-
-1. Copy the engine and the web files into the model:
-
-   ```powershell
-   .\engine\Sync-FOOMResources.ps1
-   ```
+   To build without optimization and with assertions, add `-Debug`. Before you commit, run the script again without it.
 
 1. Build and deploy the model again.
 1. In your browser, press <kbd>Ctrl</kbd>+<kbd>F5</kbd> on the form to load the new files.
 
 ## Change the player or the control
 
-Edit the files in the `web` folder, not their copies in the model. Then run `engine\Sync-FOOMResources.ps1` to update the copies, and build and deploy the model. The sync script needs `dist\doom.js`, so [build the engine](#build-the-webassembly-engine) first if that file doesn't exist.
+The control's client-side code is in the model's resources, in `FOOM\FOOM\AxResource\ResourceContent`. Edit the files in Visual Studio or another editor, and then build and deploy the model.
+
+| File | Purpose |
+| --- | --- |
+| `Html\FOOM_DoomControl.htm` | HTML template of the control |
+| `Scripts\FOOM_DoomControl.js` | Connects the control to the finance and operations client, and loads the player and the engine |
+| `Scripts\FOOM_DoomPlayer.js` | Start screen, keyboard and mouse input, and WAD file handling |
+| `Scripts\FOOM_DoomEngine.js` | Compiled engine. Don't edit this file. [Build the engine](#build-the-webassembly-engine) instead. |
 
 Don't commit other WAD files, logs, SDK files, Microsoft application source code, credentials, or local build output.
 
@@ -185,11 +186,10 @@ Don't commit other WAD files, logs, SDK files, Microsoft application source code
 
 | Path | Contents |
 | --- | --- |
-| `web` | Source of the control's client-side code: the player, the control script, and the HTML template |
 | `engine\doomgeneric` | Unmodified copy of doomgeneric, with its notices and license |
 | `engine\platform` | FOOM's platform layer, which connects the engine to the browser without SDL |
-| `engine\*.ps1` | Scripts that build the engine and update the model's resources |
-| `FOOM` | Package descriptor, model source, and bundled web resources |
+| `engine\build.ps1` | Script that builds the engine and updates it in the model |
+| `FOOM` | Package descriptor and model source, including the control's client-side code and the compiled engine |
 | `wad` | Freedoom WAD file, with its license and credits |
 | `projects` | Visual Studio solution and project |
 | `scripts` | Command-line build and deployment scripts for UDEs |

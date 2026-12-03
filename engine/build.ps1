@@ -1,13 +1,15 @@
 <#
 .SYNOPSIS
-    Builds the doomgeneric engine + D365 platform layer into dist\doom.js (WebAssembly embedded, no SDL).
+    Builds the doomgeneric engine + D365 platform layer (WebAssembly embedded, no SDL) and updates the model.
 .DESCRIPTION
     Compiles the vendored engine sources and engine\platform\doomgeneric_d365.c with Emscripten.
     Uses emcc from PATH if present, otherwise the local toolchain in .tools\emsdk. The bundled engine was built
     with Emscripten 6.0.13; see README.md for the installation steps.
-    Run engine\Sync-FOOMResources.ps1 afterwards to copy the result into the model.
+    Writes dist\doom.js and, only when the build succeeds, copies it over the model's FOOM_DoomEngine.js resource.
+    Build and deploy the model afterwards.
 .PARAMETER Debug
-    Unoptimized build with assertions, for diagnosing engine crashes.
+    Unoptimized build with assertions, for diagnosing engine crashes. It also replaces the model's engine:
+    run the script again without -Debug before you commit.
 .EXAMPLE
     .\engine\build.ps1
 .EXAMPLE
@@ -31,6 +33,9 @@ if (-not (Get-Command emcc -ErrorAction SilentlyContinue)) {
         throw "Emscripten not found. Install version 6.0.13 in .tools\emsdk; see 'Build the WebAssembly engine' in README.md."
     }
     . $emsdkEnv *> $null
+    if (-not (Get-Command emcc -ErrorAction SilentlyContinue)) {
+        throw "emsdk did not add emcc to PATH. Run this script from a PowerShell window (not Git Bash), and check that Emscripten is installed and activated."
+    }
 }
 
 # Same engine sources as doomgeneric's Makefile, minus the per-platform file (replaced by doomgeneric_d365.c).
@@ -56,9 +61,16 @@ $flags = @(
 )
 $flags += if ($Debug) { @('-O0', '-g', '-sASSERTIONS=2') } else { @('-O2') }
 
+# Remove the previous output, so that a failed build can never be mistaken for a new one.
+Remove-Item $out -ErrorAction SilentlyContinue
 Write-Host "Compiling $($sources.Count) files -> $out"
 & emcc @sources @flags -o $out 2>&1 | ForEach-Object { "$_" } | Where-Object { $_ -notmatch '^shared:INFO' }
-if ($LASTEXITCODE -ne 0) {
+if ($LASTEXITCODE -ne 0 -or -not (Test-Path $out)) {
     throw "emcc failed with exit code $LASTEXITCODE"
 }
 Write-Host ("Built {0} ({1:N0} KB)" -f $out, ((Get-Item $out).Length / 1KB))
+
+$resource = Join-Path $root 'FOOM\FOOM\AxResource\ResourceContent\Scripts\FOOM_DoomEngine.js'
+Copy-Item $out $resource -Force -ErrorAction Stop
+Write-Host "Updated model resource $resource"
+if ($Debug) { Write-Warning 'The model now contains a debug engine. Run the script without -Debug before you commit.' }

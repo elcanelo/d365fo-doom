@@ -1,7 +1,6 @@
 // FOOM_DoomControl.js - D365 F&O extensible control client for FOOM (runtime class FOOM_DoomControl).
 // The template only loads this file; the player and the ~500 KB engine are loaded on demand
 // in order, so they are only downloaded when a form with the control is opened.
-// Edit this file, not the model's copy: engine/Sync-FOOMResources.ps1 overwrites that copy.
 // SPDX-License-Identifier: GPL-2.0-or-later
 (function () {
     'use strict';
